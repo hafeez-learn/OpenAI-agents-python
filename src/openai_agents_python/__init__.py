@@ -1,6 +1,6 @@
 """OpenAI Agents Python - A lightweight multi-agent framework."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 from openai_agents_python.agent import Agent
 from openai_agents_python.multi_agent import MultiAgentSystem
@@ -28,6 +28,31 @@ from openai_agents_python.errors import (
     ResultValidator,
     AgentWithRetry,
     ValidationRules
+)
+from openai_agents_python.outputs import (
+    StructuredOutput,
+    OutputParser,
+    JsonParser,
+    PydanticParser,
+    MarkdownParser,
+    StructuredAgentConfig
+)
+from openai_agents_python.tracing import (
+    RunStatus,
+    Span,
+    Trace,
+    TraceCollector,
+    get_collector
+)
+from openai_agents_python.prompts import (
+    PromptTemplate,
+    AgentTemplates,
+    TemplateRegistry
+)
+from openai_agents_python.pool import (
+    PoolConfig,
+    PooledAgent,
+    AgentPool
 )
 
 __all__ = [
@@ -68,5 +93,26 @@ __all__ = [
     "ResultValidator",
     "AgentWithRetry",
     "ValidationRules",
+    # Structured Outputs
+    "StructuredOutput",
+    "OutputParser",
+    "JsonParser",
+    "PydanticParser",
+    "MarkdownParser",
+    "StructuredAgentConfig",
+    # Tracing
+    "RunStatus",
+    "Span",
+    "Trace",
+    "TraceCollector",
+    "get_collector",
+    # Prompt Templates
+    "PromptTemplate",
+    "AgentTemplates",
+    "TemplateRegistry",
+    # Agent Pool
+    "PoolConfig",
+    "PooledAgent",
+    "AgentPool",
     "__version__",
 ]

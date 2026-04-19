@@ -16,6 +16,10 @@ A lightweight, powerful framework for multi-agent workflows inspired by the Open
 - ⚡ **Parallel Execution** — Run multiple agents simultaneously
 - 🛡️ **Error Handling** — Automatic retries with exponential backoff
 - ✅ **Result Validation** — Validate outputs against rules
+- 📊 **Structured Outputs** — Parse agent responses into JSON/markdown
+- 🔍 **Tracing** — Full observability into agent runs
+- 📝 **Prompt Templates** — Reusable prompt patterns
+- 🔀 **Agent Pooling** — Load balancing across agent instances
 
 ## Installation
 
@@ -108,19 +112,68 @@ from openai_agents_python import (
 )
 
 runner = AgentRunner()
-
-# Configure retries
 retry_config = RetryConfig(max_attempts=3, initial_delay=1.0)
-
-# Configure validation
 validator = ResultValidator([
     ValidationRules.min_length(100),
     ValidationRules.max_length(1000),
 ])
 
-# Wrap agent
 safe_runner = AgentWithRetry(runner, retry_config, validator)
 result = safe_runner.run(agent, prompt)
+```
+
+## Structured Outputs
+
+```python
+from openai_agents_python import JsonParser, MarkdownParser
+
+# Parse JSON from agent output
+parser = JsonParser()
+result = parser.parse(agent_output)
+if result.success:
+    data = result.data
+
+# Parse markdown sections
+md_parser = MarkdownParser()
+result = md_parser.parse(agent_output)
+sections = result.data  # dict of section_name -> content
+```
+
+## Tracing & Observability
+
+```python
+from openai_agents_python import get_collector, Trace, RunStatus
+
+collector = get_collector()
+
+trace = Trace(id="run-001", agent_name="researcher", prompt="...")
+trace.add_span("api_call").finish()
+trace.status = RunStatus.COMPLETED
+
+collector.add(trace)
+print(collector.summary())
+```
+
+## Prompt Templates
+
+```python
+from openai_agents_python import AgentTemplates, TemplateRegistry
+
+# Use built-in templates
+researcher_tpl = AgentTemplates.researcher()
+rendered = researcher_tpl.render(topic="AI")
+
+# Create custom template
+from openai_agents_python import PromptTemplate
+custom = PromptTemplate(
+    name="my_template",
+    template="You are a {role}. Help with {task}.",
+    variables=["role", "task"]
+)
+
+# Registry
+registry = TemplateRegistry()
+registry.register(custom)
 ```
 
 ## Examples
@@ -133,6 +186,7 @@ See the `examples/` directory:
 | `advanced.py` | Handoffs, tools, guardrails, memory |
 | `streaming.py` | Real-time streaming responses |
 | `workflows.py` | Sequential workflows and error handling |
+| `observability.py` | Structured outputs, tracing, templates |
 
 ## Architecture
 
@@ -146,9 +200,13 @@ src/openai_agents_python/
 ├── guardrails.py        # Input/output validation
 ├── memory.py            # Conversation history
 ├── streaming.py         # Streaming responses
-├── openai_runner.py     # OpenAI API integration
+├── openai_runner.py    # OpenAI API integration
 ├── workflows.py         # Sequential/conditional workflows
-└── errors.py            # Retry logic and validation
+├── errors.py            # Retry logic and validation
+├── outputs.py           # Structured output parsing
+├── tracing.py           # Tracing and observability
+├── prompts.py           # Prompt templates
+└── pool.py              # Agent pooling for load balancing
 ```
 
 ## License
