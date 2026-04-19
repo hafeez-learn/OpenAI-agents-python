@@ -1,8 +1,41 @@
 """OpenAI Agents Python - A lightweight multi-agent framework."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from openai_agents_python.agent import Agent
 from openai_agents_python.multi_agent import MultiAgentSystem
+from openai_agents_python.handoffs import Handoff, HandoffConfig
+from openai_agents_python.streaming import Stream, AgentStream
+from openai_agents_python.guardrails import (
+    GuardrailResult,
+    InputGuardrail,
+    OutputGuardrail,
+    GuardrailConfig
+)
+from openai_agents_python.tools import Tool, ToolResult, ToolCollection
+from openai_agents_python.memory import Message, ConversationMemory
 
-__all__ = ["Agent", "MultiAgentSystem", "__version__"]
+__all__ = [
+    # Core
+    "Agent",
+    "MultiAgentSystem",
+    # Handoffs
+    "Handoff",
+    "HandoffConfig",
+    # Streaming
+    "Stream",
+    "AgentStream",
+    # Guardrails
+    "GuardrailResult",
+    "InputGuardrail",
+    "OutputGuardrail",
+    "GuardrailConfig",
+    # Tools
+    "Tool",
+    "ToolResult",
+    "ToolCollection",
+    # Memory
+    "Message",
+    "ConversationMemory",
+    "__version__",
+]

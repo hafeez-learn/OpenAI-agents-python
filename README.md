@@ -2,17 +2,16 @@
 
 A lightweight, powerful framework for multi-agent workflows inspired by the OpenAI Agents SDK.
 
-## Overview
-
-This framework provides a clean, Pythonic way to build applications powered by multiple AI agents that work together to solve complex tasks.
-
 ## Features
 
 - 🤖 **Agent Abstraction** — Clean interface for defining AI agents with specific roles
 - 🔄 **Multi-Agent Orchestration** — Coordinate multiple agents to work together
+- 🔀 **Agent Handoffs** — Agents can transfer conversations to other agents
+- 🔗 **Tools** — Extend agents with custom tools (web search, calculators, APIs)
+- 🛡️ **Guardrails** — Validate input and output for safety/quality control
+- 💾 **Memory** — Built-in conversation history management
+- 📺 **Streaming** — Real-time streaming responses
 - 💬 **Chat Interface** — Simple messaging between agents
-- 🔗 **Tool Integration** — Extend agents with custom tools and capabilities
-- 📝 **Structured Output** — Parse agent responses into typed schemas
 
 ## Installation
 
@@ -51,12 +50,26 @@ system = MultiAgentSystem(agents=[researcher, writer])
 result = system.run("Explain quantum computing")
 ```
 
+## Examples
+
+See the `examples/` directory for more:
+
+- `basic.py` — Simple agent setup
+- `advanced.py` — Handoffs, tools, guardrails, and memory
+- `streaming.py` — Real-time streaming responses
+
 ## Architecture
 
 ```
-agents/          # Agent definitions
-core/            # Core framework utilities
-src/             # Main package
+src/openai_agents_python/
+├── __init__.py       # Main package exports
+├── agent.py          # Agent class definition
+├── multi_agent.py    # Multi-agent orchestration
+├── handoffs.py       # Agent-to-agent transfer
+├── tools.py          # Tool system
+├── guardrails.py     # Input/output validation
+├── memory.py         # Conversation history
+└── streaming.py      # Streaming responses
 ```
 
 ## License
