@@ -1,6 +1,6 @@
 """OpenAI Agents Python - A lightweight multi-agent framework."""
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 from openai_agents_python.agent import Agent
 from openai_agents_python.multi_agent import MultiAgentSystem
@@ -76,6 +76,46 @@ from openai_agents_python.mcp_client import (
     MCPToolCollection,
     MCPMultiServerConfig,
     MCPMultiClient
+)
+from openai_agents_python.file_tools import (
+    FileToolsConfig,
+    FileTools
+)
+from openai_agents_python.batch import (
+    BatchResult,
+    BatchConfig,
+    BatchRunner,
+    BatchRunnerPool
+)
+from openai_agents_python.persistence import (
+    AgentSnapshot,
+    AgentSerializer,
+    AgentPersistence,
+    AgentRegistry
+)
+from openai_agents_python.evaluation import (
+    TestCase,
+    EvaluationResult,
+    EvaluationReport,
+    Validator,
+    ExactMatchValidator,
+    ContainsValidator,
+    RegexValidator,
+    FunctionValidator,
+    Evaluator,
+    BenchmarkSuite,
+    Validators
+)
+from openai_agents_python.async_runner import (
+    AsyncRunnerStatus,
+    AsyncRun,
+    WebhookEvent,
+    WebhookPayload,
+    WebhookSender,
+    HTTPWebhookSender,
+    CallbackWebhookSender,
+    AsyncAgentRunner,
+    AsyncBatchRunner
 )
 
 __all__ = [
@@ -157,5 +197,40 @@ __all__ = [
     "MCPToolCollection",
     "MCPMultiServerConfig",
     "MCPMultiClient",
+    # File Tools
+    "FileToolsConfig",
+    "FileTools",
+    # Batch Processing
+    "BatchResult",
+    "BatchConfig",
+    "BatchRunner",
+    "BatchRunnerPool",
+    # Persistence
+    "AgentSnapshot",
+    "AgentSerializer",
+    "AgentPersistence",
+    "AgentRegistry",
+    # Evaluation
+    "TestCase",
+    "EvaluationResult",
+    "EvaluationReport",
+    "Validator",
+    "ExactMatchValidator",
+    "ContainsValidator",
+    "RegexValidator",
+    "FunctionValidator",
+    "Evaluator",
+    "BenchmarkSuite",
+    "Validators",
+    # Async / Webhooks
+    "AsyncRunnerStatus",
+    "AsyncRun",
+    "WebhookEvent",
+    "WebhookPayload",
+    "WebhookSender",
+    "HTTPWebhookSender",
+    "CallbackWebhookSender",
+    "AsyncAgentRunner",
+    "AsyncBatchRunner",
     "__version__",
 ]

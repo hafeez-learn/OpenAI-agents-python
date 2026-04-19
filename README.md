@@ -20,6 +20,14 @@ A lightweight, powerful framework for multi-agent workflows inspired by the Open
 - 🔍 **Tracing** — Full observability into agent runs
 - 📝 **Prompt Templates** — Reusable prompt patterns
 - 🔀 **Agent Pooling** — Load balancing across agent instances
+- 🔄 **Agents as Tools** — Use agents as callable tools within other agents
+- 👤 **Human-in-the-Loop** — Pause for human approval before actions
+- 🔌 **MCP Client** — Connect to Model Context Protocol servers
+- 📁 **File Tools** — Built-in read/write/search file operations
+- 📦 **Batch Processing** — Run agents on multiple prompts efficiently
+- 💾 **Persistence** — Save/load agent configs and memory to disk
+- 🧪 **Evaluation** — Test agents against benchmark suites
+- 🌐 **Async & Webhooks** — Non-blocking execution with webhook notifications
 
 ## Installation
 
@@ -33,12 +41,6 @@ Or from source:
 git clone https://github.com/hafeez-learn/OpenAI-agents-python.git
 cd OpenAI-agents-python
 pip install -e .
-```
-
-For OpenAI API integration:
-
-```bash
-pip install openai-agents-python[openai]
 ```
 
 ## Quick Start
@@ -64,118 +66,6 @@ system = MultiAgentSystem(agents=[researcher, writer])
 result = system.run("Explain quantum computing")
 ```
 
-## OpenAI Integration
-
-```python
-from openai_agents_python import Agent, AgentRunner
-
-agent = Agent(
-    name="assistant",
-    instructions="You are a helpful assistant."
-)
-
-runner = AgentRunner()
-result = runner.run(agent, "What is Python?")
-
-print(result.output)
-print(f"Success: {result.success}")
-```
-
-## Sequential Workflows
-
-```python
-from openai_agents_python import (
-    Agent, AgentRunner, SequentialWorkflow, WorkflowStep
-)
-
-# Create agents
-researcher = Agent(name="researcher", instructions="Research the topic.")
-writer = Agent(name="writer", instructions="Write a summary.")
-
-# Build pipeline
-workflow = SequentialWorkflow(name="research_pipeline")
-workflow.add_step(WorkflowStep(name="research", agent=researcher))
-workflow.add_step(WorkflowStep(name="write", agent=writer))
-
-# Execute
-runner = AgentRunner()
-result = workflow.execute("quantum computing", runner)
-print(result.final_output)
-```
-
-## Error Handling & Retries
-
-```python
-from openai_agents_python import (
-    Agent, AgentRunner, RetryConfig, ResultValidator, 
-    ValidationRules, AgentWithRetry
-)
-
-runner = AgentRunner()
-retry_config = RetryConfig(max_attempts=3, initial_delay=1.0)
-validator = ResultValidator([
-    ValidationRules.min_length(100),
-    ValidationRules.max_length(1000),
-])
-
-safe_runner = AgentWithRetry(runner, retry_config, validator)
-result = safe_runner.run(agent, prompt)
-```
-
-## Structured Outputs
-
-```python
-from openai_agents_python import JsonParser, MarkdownParser
-
-# Parse JSON from agent output
-parser = JsonParser()
-result = parser.parse(agent_output)
-if result.success:
-    data = result.data
-
-# Parse markdown sections
-md_parser = MarkdownParser()
-result = md_parser.parse(agent_output)
-sections = result.data  # dict of section_name -> content
-```
-
-## Tracing & Observability
-
-```python
-from openai_agents_python import get_collector, Trace, RunStatus
-
-collector = get_collector()
-
-trace = Trace(id="run-001", agent_name="researcher", prompt="...")
-trace.add_span("api_call").finish()
-trace.status = RunStatus.COMPLETED
-
-collector.add(trace)
-print(collector.summary())
-```
-
-## Prompt Templates
-
-```python
-from openai_agents_python import AgentTemplates, TemplateRegistry
-
-# Use built-in templates
-researcher_tpl = AgentTemplates.researcher()
-rendered = researcher_tpl.render(topic="AI")
-
-# Create custom template
-from openai_agents_python import PromptTemplate
-custom = PromptTemplate(
-    name="my_template",
-    template="You are a {role}. Help with {task}.",
-    variables=["role", "task"]
-)
-
-# Registry
-registry = TemplateRegistry()
-registry.register(custom)
-```
-
 ## Examples
 
 See the `examples/` directory:
@@ -187,6 +77,8 @@ See the `examples/` directory:
 | `streaming.py` | Real-time streaming responses |
 | `workflows.py` | Sequential workflows and error handling |
 | `observability.py` | Structured outputs, tracing, templates |
+| `integration.py` | Agents as tools, human-in-the-loop, MCP |
+| `utilities.py` | File tools, batch, async, persistence, evaluation |
 
 ## Architecture
 
@@ -200,13 +92,21 @@ src/openai_agents_python/
 ├── guardrails.py        # Input/output validation
 ├── memory.py            # Conversation history
 ├── streaming.py         # Streaming responses
-├── openai_runner.py    # OpenAI API integration
+├── openai_runner.py     # OpenAI API integration
 ├── workflows.py         # Sequential/conditional workflows
 ├── errors.py            # Retry logic and validation
 ├── outputs.py           # Structured output parsing
 ├── tracing.py           # Tracing and observability
 ├── prompts.py           # Prompt templates
-└── pool.py              # Agent pooling for load balancing
+├── pool.py              # Agent pooling for load balancing
+├── agent_as_tool.py     # Agents as callable tools
+├── human_in_the_loop.py # Human approval workflows
+├── mcp_client.py        # MCP server integration
+├── file_tools.py        # File operations tools
+├── batch.py             # Batch processing
+├── persistence.py       # Save/load agents
+├── evaluation.py        # Testing & benchmarks
+└── async_runner.py      # Async execution + webhooks
 ```
 
 ## License

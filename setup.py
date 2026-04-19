@@ -7,7 +7,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="openai-agents-python",
-    version="0.5.0",
+    version="0.6.0",
     author="hafeez-learn",
     author_email="hafeez.learn@gmail.com",
     description="A lightweight, powerful framework for multi-agent workflows",
