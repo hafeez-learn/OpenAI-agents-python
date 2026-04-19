@@ -1,6 +1,6 @@
 """OpenAI Agents Python - A lightweight multi-agent framework."""
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 from openai_agents_python.agent import Agent
 from openai_agents_python.multi_agent import MultiAgentSystem
@@ -53,6 +53,29 @@ from openai_agents_python.pool import (
     PoolConfig,
     PooledAgent,
     AgentPool
+)
+from openai_agents_python.agent_as_tool import (
+    AgentAsToolConfig,
+    AgentAsTool,
+    AgentToolCollection
+)
+from openai_agents_python.human_in_the_loop import (
+    ApprovalAction,
+    ApprovalStatus,
+    ApprovalRequest,
+    ApprovalResult,
+    HumanProvider,
+    ConsoleHumanProvider,
+    CallbackHumanProvider,
+    ApprovalPolicy,
+    AgentWithHumanLoop
+)
+from openai_agents_python.mcp_client import (
+    MCPServerConfig,
+    MCPClient,
+    MCPToolCollection,
+    MCPMultiServerConfig,
+    MCPMultiClient
 )
 
 __all__ = [
@@ -114,5 +137,25 @@ __all__ = [
     "PoolConfig",
     "PooledAgent",
     "AgentPool",
+    # Agents as Tools
+    "AgentAsToolConfig",
+    "AgentAsTool",
+    "AgentToolCollection",
+    # Human in the Loop
+    "ApprovalAction",
+    "ApprovalStatus",
+    "ApprovalRequest",
+    "ApprovalResult",
+    "HumanProvider",
+    "ConsoleHumanProvider",
+    "CallbackHumanProvider",
+    "ApprovalPolicy",
+    "AgentWithHumanLoop",
+    # MCP Client
+    "MCPServerConfig",
+    "MCPClient",
+    "MCPToolCollection",
+    "MCPMultiServerConfig",
+    "MCPMultiClient",
     "__version__",
 ]
